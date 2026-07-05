@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* HCTE brand palette */
+  --color-hcte: #016655;
+  --color-hcte-dark: #014d44;
+  --color-hcte-light: #018a72;
+  --color-hcte-50: #e6f5f2;
+  --color-hcte-100: #b3e0d6;
+  --color-hcte-200: #80ccba;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ─── WordPress content styling ─── */
+
+/* Base typography */
+.wp-content {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #374151;
+}
+.wp-content > *:first-child { margin-top: 0; }
+
+/* Headings */
+.wp-content h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e6f5f2;
+  position: relative;
+}
+.wp-content h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background: #016655;
+}
+.wp-content h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.wp-content h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  background: #016655;
+  border-radius: 2px;
+}
+
+/* Paragraphs */
+.wp-content p {
+  margin: 1rem 0;
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+/* Links */
+.wp-content a {
+  color: #016655;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid #b3e0d6;
+  transition: all 0.15s;
+}
+.wp-content a:hover {
+  color: #014d44;
+  border-bottom-color: #016655;
+}
+
+/* Bold */
+.wp-content strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Unordered lists */
+.wp-content ul {
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+.wp-content ul > li {
+  position: relative;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  margin: 0.375rem 0;
+  background: #f8faf9;
+  border-radius: 0.5rem;
+  border: 1px solid #f0f0f0;
+  color: #374151;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.wp-content ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.875rem;
+  top: 0.95rem;
+  width: 6px;
+  height: 6px;
+  background: #016655;
+  border-radius: 50%;
+}
+
+/* Ordered lists */
+.wp-content ol {
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ol-counter;
+}
+.wp-content ol > li {
+  counter-increment: ol-counter;
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 3.25rem;
+  margin: 0.5rem 0;
+  background: #f8faf9;
+  border-radius: 0.5rem;
+  border: 1px solid #f0f0f0;
+  color: #374151;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.wp-content ol > li::before {
+  content: counter(ol-counter);
+  position: absolute;
+  left: 0.75rem;
+  top: 0.65rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: #016655;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wp-content ol > li strong {
+  color: #014d44;
+}
+
+/* Blockquotes */
+.wp-content blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: #e6f5f2;
+  border-left: 4px solid #016655;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: #014d44;
+  font-style: normal;
+}
+.wp-content blockquote p { color: #014d44; margin: 0.25rem 0; }
+
+/* Code inline */
+.wp-content code {
+  background: #e6f5f2;
+  color: #016655;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+/* Horizontal rule */
+.wp-content hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d1d5db, transparent);
+  margin: 2.5rem 0;
+}
+
+/* Images */
+.wp-content img {
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  margin: 1.5rem 0;
+}
+
+/* Tables */
+.wp-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  margin: 2rem 0;
+}
+.wp-content thead {
+  background-color: #016655;
+}
+.wp-content thead th {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.875rem 1rem;
+  text-align: left;
+}
+.wp-content tbody tr:nth-child(even) { background-color: #f9fafb; }
+.wp-content tbody tr:hover { background-color: #f3f4f6; }
+.wp-content tbody td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+.wp-content tbody tr:last-child td { border-bottom: none; }
+
+/* Embeds */
+.wp-content iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  border: none;
+  margin: 1.5rem 0;
+}
+
+/* PDF links */
+.wp-content a[href$=".pdf"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e6f5f2;
+  color: #016655;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  transition: background 0.15s;
+}
+.wp-content a[href$=".pdf"]:hover { background: #b3e0d6; }
+.wp-content a[href$=".pdf"]::before { content: '📄 '; }
+
+/* Video / Audio */
+.wp-content video { width: 100%; border-radius: 0.75rem; margin: 1.5rem 0; }
+.wp-content audio { width: 100%; margin: 1rem 0; }
+
+/* Definition lists */
+.wp-content dt { font-weight: 700; color: #111827; margin-top: 1rem; }
+.wp-content dd { margin-left: 1.5rem; color: #4b5563; }
+
+/* Escaped quotes — remove backslashes from \" */
+.wp-content { word-break: break-word; }
+
+/* ─── Guide styling ─── */
+
+/* Step cards */
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  background: linear-gradient(135deg, #e6f5f2 0%, #f0faf8 100%);
+  border-left: 4px solid #016655;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.guide-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: #016655;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  flex-shrink: 0;
+}
+.guide-step-content {
+  flex: 1;
+  color: #1f2937;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.guide-step-content strong {
+  color: #014d44;
+  font-weight: 600;
+}
+
+/* Prerequisite title */
+.guide-prereq-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #016655;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e6f5f2;
+}
+.guide-prereq-title svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #016655;
+}
+
+/* Callout (NB / Note / Important) */
+.guide-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: #92400e;
+  line-height: 1.5;
+}
+.guide-callout svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+/* Guide list (enhanced bullets) */
+.guide-list {
+  margin: 1rem 0;
+  padding-left: 0;
+  list-style: none;
+}
+.guide-list li {
+  position: relative;
+  padding: 0.625rem 1rem 0.625rem 2.5rem;
+  margin: 0.25rem 0;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  color: #374151;
+  line-height: 1.5;
+}
+.guide-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0.875rem;
+  top: 0.625rem;
+  color: #016655;
+  font-weight: 700;
+  font-size: 0.8125rem;
+}
+
+/* h3 bar is already defined in base wp-content styles */

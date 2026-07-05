@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" font-family="system-ui, -apple-system, sans-serif">
+  <!-- Styles -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f9fafb"/>
+      <stop offset="100%" stop-color="#f3f4f6"/>
+    </linearGradient>
+    <linearGradient id="hcteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#013d35"/>
+      <stop offset="100%" stop-color="#018a72"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrowHcte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#016655"/>
+    </marker>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feOffset dx="0" dy="2" result="offsetBlur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1100" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="700" y="50" text-anchor="middle" font-size="28" font-weight="700" fill="#111827">
+    Schéma du processus électoral HCTE 2026
+  </text>
+  <text x="700" y="78" text-anchor="middle" font-size="14" fill="#6b7280">
+    De l'inscription au vote — 7 phases, 3 types d'utilisateurs
+  </text>
+
+  <!-- ─── Legend ─── -->
+  <g transform="translate(40, 110)">
+    <rect width="340" height="80" rx="8" fill="white" stroke="#e5e7eb" filter="url(#softShadow)"/>
+    <text x="16" y="22" font-size="12" font-weight="600" fill="#374151">Légende</text>
+    <circle cx="24" cy="42" r="6" fill="#9ca3af"/>
+    <text x="36" y="46" font-size="11" fill="#374151">Phase à venir</text>
+    <circle cx="130" cy="42" r="6" fill="#016655"/>
+    <text x="142" y="46" font-size="11" fill="#374151">Phase en cours</text>
+    <circle cx="245" cy="42" r="6" fill="#f59e0b"/>
+    <text x="257" y="46" font-size="11" fill="#374151">Action requise</text>
+    <rect x="18" y="60" width="14" height="10" rx="2" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+    <text x="38" y="69" font-size="11" fill="#374151">Décision utilisateur</text>
+    <rect x="170" y="60" width="14" height="10" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="190" y="69" font-size="11" fill="#374151">Action système auto</text>
+  </g>
+
+  <!-- ─── Actors ─── -->
+  <g transform="translate(1020, 110)">
+    <rect width="340" height="80" rx="8" fill="white" stroke="#e5e7eb" filter="url(#softShadow)"/>
+    <text x="16" y="22" font-size="12" font-weight="600" fill="#374151">Acteurs</text>
+    <g transform="translate(12, 36)">
+      <circle cx="12" cy="12" r="10" fill="#6b7280"/>
+      <text x="28" y="16" font-size="11" fill="#374151">Anonyme</text>
+    </g>
+    <g transform="translate(120, 36)">
+      <circle cx="12" cy="12" r="10" fill="#016655"/>
+      <text x="28" y="16" font-size="11" fill="#374151">Électeur</text>
+    </g>
+    <g transform="translate(220, 36)">
+      <circle cx="12" cy="12" r="10" fill="#f59e0b"/>
+      <text x="28" y="16" font-size="11" fill="#374151">Candidat</text>
+    </g>
+  </g>
+
+  <!-- ═══ Phase Timeline (horizontal) ═══ -->
+  <g transform="translate(0, 220)">
+    <!-- Connecting line -->
+    <line x1="140" y1="50" x2="1260" y2="50" stroke="#d1d5db" stroke-width="3" stroke-dasharray="4,4"/>
+
+    <!-- Phase 1: Pending -->
+    <g transform="translate(80, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#9ca3af" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#9ca3af">0</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">En attente</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">pending</text>
+    </g>
+
+    <!-- Phase 2: Registration -->
+    <g transform="translate(240, 20)">
+      <circle cx="40" cy="30" r="28" fill="#016655"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="white">1</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#016655">Inscription</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#6b7280">registration</text>
+    </g>
+
+    <!-- Phase 3: Candidacy -->
+    <g transform="translate(420, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#9ca3af" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#9ca3af">2</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Candidature</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">candidacy</text>
+    </g>
+
+    <!-- Phase 4: Campaign -->
+    <g transform="translate(600, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#9ca3af" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#9ca3af">3</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Campagne</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">campaign</text>
+    </g>
+
+    <!-- Phase 5: Voting -->
+    <g transform="translate(780, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#f59e0b" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#f59e0b">4</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#f59e0b">Vote</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">voting</text>
+    </g>
+
+    <!-- Phase 6: Counting -->
+    <g transform="translate(960, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#9ca3af" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#9ca3af">5</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Dépouillement</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">counting</text>
+    </g>
+
+    <!-- Phase 7: Closed -->
+    <g transform="translate(1140, 20)">
+      <circle cx="40" cy="30" r="28" fill="white" stroke="#9ca3af" stroke-width="3"/>
+      <text x="40" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#9ca3af">6</text>
+      <text x="40" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Résultats</text>
+      <text x="40" y="98" text-anchor="middle" font-size="10" fill="#9ca3af">closed</text>
+    </g>
+  </g>
+
+  <!-- ═══ Detailed flow per phase ═══ -->
+
+  <!-- Phase: Inscription -->
+  <g transform="translate(80, 400)">
+    <rect width="310" height="270" rx="12" fill="white" stroke="#016655" stroke-width="2" filter="url(#softShadow)"/>
+    <rect width="310" height="44" rx="12" fill="#016655"/>
+    <rect width="310" height="28" y="16" fill="#016655"/>
+    <text x="155" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="white">PHASE 1 — INSCRIPTION</text>
+    <text x="155" y="58" text-anchor="middle" font-size="10" fill="#6b7280">Constitution de la liste électorale</text>
+
+    <g transform="translate(16, 80)">
+      <rect width="278" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#1e40af">👤 Anonyme</text>
+      <text x="10" y="32" font-size="10" fill="#1e40af">→ Formulaire d'inscription + OTP SMS/WhatsApp</text>
+    </g>
+
+    <g transform="translate(16, 130)">
+      <rect width="278" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#92400e">⚙ Système</text>
+      <text x="10" y="32" font-size="10" fill="#92400e">→ Génère HCTE{YYYY}{DDD}{NNN}</text>
+    </g>
+
+    <g transform="translate(16, 180)">
+      <rect width="278" height="70" rx="6" fill="#d1fae5" stroke="#016655"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#065f46">✓ Résultat</text>
+      <text x="10" y="34" font-size="10" fill="#065f46">• Identifiant HCTE 2026 unique</text>
+      <text x="10" y="48" font-size="10" fill="#065f46">• Téléphone vérifié</text>
+      <text x="10" y="62" font-size="10" fill="#065f46">• Envoi de l'ID par le canal choisi</text>
+    </g>
+  </g>
+
+  <!-- Phase: Candidature -->
+  <g transform="translate(420, 400)">
+    <rect width="310" height="270" rx="12" fill="white" stroke="#f59e0b" stroke-width="2" filter="url(#softShadow)"/>
+    <rect width="310" height="44" rx="12" fill="#f59e0b"/>
+    <rect width="310" height="28" y="16" fill="#f59e0b"/>
+    <text x="155" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="white">PHASE 2 — CANDIDATURE</text>
+    <text x="155" y="58" text-anchor="middle" font-size="10" fill="#6b7280">Dépôt et validation des candidatures</text>
+
+    <g transform="translate(16, 80)">
+      <rect width="278" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#1e40af">👤 Électeur (inscrit)</text>
+      <text x="10" y="32" font-size="10" fill="#1e40af">→ Choisit : candidater ou rester électeur</text>
+    </g>
+
+    <g transform="translate(16, 130)">
+      <rect width="278" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#92400e">📝 Formulaire candidat</text>
+      <text x="10" y="32" font-size="10" fill="#92400e">→ 4 sections (identité, profil, vision, etc.)</text>
+    </g>
+
+    <g transform="translate(16, 180)">
+      <rect width="278" height="70" rx="6" fill="#d1fae5" stroke="#016655"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#065f46">Statuts possibles</text>
+      <text x="10" y="34" font-size="10" fill="#065f46">• draft → pending → validated ✓</text>
+      <text x="10" y="48" font-size="10" fill="#dc2626">• rejected → reste électeur</text>
+      <text x="10" y="62" font-size="10" fill="#6b7280">• Auto-sauvegarde du brouillon</text>
+    </g>
+  </g>
+
+  <!-- Phase: Campagne -->
+  <g transform="translate(760, 400)">
+    <rect width="310" height="270" rx="12" fill="white" stroke="#8b5cf6" stroke-width="2" filter="url(#softShadow)"/>
+    <rect width="310" height="44" rx="12" fill="#8b5cf6"/>
+    <rect width="310" height="28" y="16" fill="#8b5cf6"/>
+    <text x="155" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="white">PHASE 3 — CAMPAGNE</text>
+    <text x="155" y="58" text-anchor="middle" font-size="10" fill="#6b7280">Présentation publique des candidats</text>
+
+    <g transform="translate(16, 80)">
+      <rect width="278" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#1e40af">👥 Tous utilisateurs</text>
+      <text x="10" y="32" font-size="10" fill="#1e40af">→ Consultent profils et programmes</text>
+    </g>
+
+    <g transform="translate(16, 130)">
+      <rect width="278" height="40" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#5b21b6">📣 Candidats</text>
+      <text x="10" y="32" font-size="10" fill="#5b21b6">→ Publient leurs propositions</text>
+    </g>
+
+    <g transform="translate(16, 180)">
+      <rect width="278" height="70" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#374151">État figé</text>
+      <text x="10" y="34" font-size="10" fill="#6b7280">• Plus de nouvelles candidatures</text>
+      <text x="10" y="48" font-size="10" fill="#6b7280">• Liste des candidats = définitive</text>
+      <text x="10" y="62" font-size="10" fill="#6b7280">• Circonscription déterminée</text>
+    </g>
+  </g>
+
+  <!-- Phase: Vote -->
+  <g transform="translate(1100, 400)">
+    <rect width="280" height="270" rx="12" fill="white" stroke="#dc2626" stroke-width="2" filter="url(#softShadow)"/>
+    <rect width="280" height="44" rx="12" fill="#dc2626"/>
+    <rect width="280" height="28" y="16" fill="#dc2626"/>
+    <text x="140" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="white">PHASE 4 — VOTE</text>
+    <text x="140" y="58" text-anchor="middle" font-size="10" fill="#6b7280">Scrutin sécurisé</text>
+
+    <g transform="translate(16, 80)">
+      <rect width="248" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#1e40af">🗳 Électeur (connecté)</text>
+      <text x="10" y="32" font-size="10" fill="#1e40af">→ Sélectionne 1 candidat</text>
+    </g>
+
+    <g transform="translate(16, 130)">
+      <rect width="248" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#991b1b">🔒 Confirmation OTP</text>
+      <text x="10" y="32" font-size="10" fill="#991b1b">→ Code de validation final</text>
+    </g>
+
+    <g transform="translate(16, 180)">
+      <rect width="248" height="70" rx="6" fill="#d1fae5" stroke="#016655"/>
+      <text x="10" y="18" font-size="11" font-weight="600" fill="#065f46">Garanties</text>
+      <text x="10" y="34" font-size="10" fill="#065f46">• Hash cryptographique unique</text>
+      <text x="10" y="48" font-size="10" fill="#065f46">• Anti double-vote (1 fois/tour)</text>
+      <text x="10" y="62" font-size="10" fill="#065f46">• Reçu de vote</text>
+    </g>
+  </g>
+
+  <!-- ═══ User journey arrows (horizontal flow) ═══ -->
+  <g transform="translate(0, 720)">
+    <rect x="40" y="0" width="1320" height="330" rx="12" fill="white" stroke="#e5e7eb" filter="url(#softShadow)"/>
+    <text x="60" y="30" font-size="16" font-weight="700" fill="#111827">Parcours utilisateur — De zéro à voté</text>
+
+    <!-- Anonymous start -->
+    <g transform="translate(70, 70)">
+      <circle cx="30" cy="30" r="25" fill="#9ca3af"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">👤</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Anonyme</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">(visiteur)</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <line x1="115" y1="100" x2="195" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="155" y="90" text-anchor="middle" font-size="9" fill="#6b7280">S'inscrit</text>
+
+    <!-- Registered -->
+    <g transform="translate(210, 70)">
+      <circle cx="30" cy="30" r="25" fill="#016655"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">✓</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Électeur</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">HCTE 2026</text>
+    </g>
+
+    <!-- Branch: Candidater ou non -->
+    <line x1="255" y1="100" x2="335" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="295" y="90" text-anchor="middle" font-size="9" fill="#6b7280">Choisit</text>
+
+    <!-- Decision diamond -->
+    <g transform="translate(340, 65)">
+      <polygon points="35,0 70,35 35,70 0,35" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <text x="35" y="32" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Candidater</text>
+      <text x="35" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">?</text>
+    </g>
+
+    <!-- Branch YES -->
+    <line x1="430" y1="100" x2="490" y2="100" stroke="#016655" stroke-width="2" marker-end="url(#arrowHcte)"/>
+    <text x="458" y="90" text-anchor="middle" font-size="9" fill="#016655">Oui</text>
+
+    <!-- Candidate -->
+    <g transform="translate(495, 70)">
+      <circle cx="30" cy="30" r="25" fill="#f59e0b"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">📝</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Candidat</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">(dépose dossier)</text>
+    </g>
+
+    <!-- Validation diamond -->
+    <line x1="540" y1="100" x2="600" y2="100" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(605, 65)">
+      <polygon points="35,0 70,35 35,70 0,35" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="35" y="32" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Validé</text>
+      <text x="35" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">?</text>
+    </g>
+
+    <!-- Branch YES candidate -->
+    <line x1="695" y1="85" x2="770" y2="85" stroke="#016655" stroke-width="2" marker-end="url(#arrowHcte)"/>
+    <text x="732" y="78" text-anchor="middle" font-size="9" fill="#016655">Oui</text>
+
+    <!-- Campaign -->
+    <g transform="translate(770, 55)">
+      <circle cx="30" cy="30" r="25" fill="#8b5cf6"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">📣</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Campagne</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">(publique)</text>
+    </g>
+
+    <!-- Branch NO validation → back to electeur -->
+    <path d="M 640 135 Q 640 180 340 180 Q 280 180 280 100" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+    <text x="480" y="196" text-anchor="middle" font-size="9" fill="#dc2626">Rejeté → reste électeur</text>
+
+    <!-- Branch NO (pas candidater) → straight to vote -->
+    <path d="M 375 135 Q 375 240 830 240 Q 900 240 900 120" fill="none" stroke="#016655" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrowHcte)"/>
+    <text x="620" y="256" text-anchor="middle" font-size="9" fill="#016655">Non → reste électeur</text>
+
+    <!-- Voting -->
+    <g transform="translate(855, 55)">
+      <line x1="45" y1="30" x2="130" y2="30" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(985, 55)">
+      <circle cx="30" cy="30" r="25" fill="#dc2626"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">🗳</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Vote</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">(OTP + confirm)</text>
+    </g>
+
+    <!-- Vote decision -->
+    <line x1="1030" y1="85" x2="1090" y2="85" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(1095, 50)">
+      <polygon points="35,0 70,35 35,70 0,35" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="35" y="32" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">OTP</text>
+      <text x="35" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">OK ?</text>
+    </g>
+
+    <!-- Final: voted -->
+    <line x1="1185" y1="85" x2="1245" y2="85" stroke="#016655" stroke-width="2" marker-end="url(#arrowHcte)"/>
+    <g transform="translate(1250, 55)">
+      <circle cx="30" cy="30" r="25" fill="#065f46"/>
+      <text x="30" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="white">✓</text>
+      <text x="30" y="75" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Voté</text>
+      <text x="30" y="90" text-anchor="middle" font-size="9" fill="#6b7280">(reçu hash)</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="700" y="1070" text-anchor="middle" font-size="10" fill="#9ca3af">
+    HCTE 2026 — Plateforme électorale de la diaspora togolaise · Chaque étape est protégée par OTP et géolocalisation
+  </text>
+
+  <!-- ═══ SEDANA Logo (corner) ═══ -->
+  <g transform="translate(1240, 1040)">
+    <!-- "Conçu par" text -->
+    <text x="0" y="14" font-size="10" fill="#6b7280" font-style="italic">Conçu par</text>
+
+    <!-- SEDANA wordmark -->
+    <g transform="translate(60, 0) scale(0.85)">
+      <!-- Letters: s, e, d, a, n, a -->
+      <text x="0" y="16" font-size="22" font-weight="800" fill="#1e3a8a" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">s</text>
+      <text x="13" y="16" font-size="22" font-weight="800" fill="#2563eb" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">e</text>
+      <text x="27" y="16" font-size="22" font-weight="800" fill="#1e3a8a" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">d</text>
+      <text x="42" y="16" font-size="22" font-weight="800" fill="#1e3a8a" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">a</text>
+      <text x="56" y="16" font-size="22" font-weight="800" fill="#1e3a8a" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">n</text>
+      <text x="71" y="16" font-size="22" font-weight="800" fill="#1e3a8a" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-1">a</text>
+
+      <!-- Orange teardrop above the 'd' -->
+      <path d="M 36 -2 Q 32 -8 36 -14 Q 40 -8 36 -2 Z" fill="#f59e0b"/>
+    </g>
+  </g>
+</svg>
